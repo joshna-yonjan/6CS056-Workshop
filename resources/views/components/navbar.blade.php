@@ -1,30 +1,31 @@
-<nav class="navbar">
-    <a href="{{ url('/') }}" class="brand">Training Institue</a>
+<nav class="bg-gray-900 text-white">
+    <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 px-4 py-4 sm:px-6 md:flex-row lg:px-8">
+        <a href="{{ url('/') }}" class="text-xl font-bold tracking-tight hover:text-blue-200">Training Institute</a>
 
-    
-    <div class="navbar-actions">
-        
-    @auth
-        <a href="{{ route('students.index') }}"
-            class="{{ request()->routeIs('students.*') ? 'active' : '' }}"> Students </a>
+        <div class="flex flex-wrap items-center justify-center gap-1 sm:gap-3">
 
-        <a href="{{ route('courses.index') }}"
-            class="{{ request()->routeIs('courses.*') ? 'active' : '' }}"> Courses </a>
+            @auth
+                <a href="{{ route('students.index') }}"
+                    class="block rounded-md px-3 py-2 text-sm font-medium hover:bg-gray-700 {{ request()->routeIs('students.*') ? 'bg-blue-600' : '' }}"> Students </a>
 
-        <span class="navbar-welcome">Welcome {{ auth()->user()->name }}</span>
+                <a href="{{ route('courses.index') }}"
+                    class="block rounded-md px-3 py-2 text-sm font-medium hover:bg-gray-700 {{ request()->routeIs('courses.*') ? 'bg-blue-600' : '' }}"> Courses </a>
 
-        <form class="logout-form" action="{{ route('users.logout') }}" method="POST">
-            @csrf
+                <span class="max-w-full px-2 text-sm wrap-anywhere text-gray-300">Welcome {{ auth()->user()->name }}</span>
 
-            <button type="submit" class="btn">Logout</button>
-        </form>
-    @endauth
+                <form action="{{ route('users.logout') }}" method="POST">
+                    @csrf
 
-    @guest
-        <a href="{{ route('login') }}">Login</a>
-        
-        <a href="{{ route('users.register') }}">Register</a>
-    @endguest
-    
+                    <button type="submit" class="cursor-pointer block rounded-md px-3 py-2 text-sm font-medium hover:bg-gray-700">Logout</button>
+                </form>
+            @endauth
+
+            @guest
+                <a href="{{ route('login') }}" class="block rounded-md px-3 py-2 text-sm font-medium hover:bg-gray-700 {{ request()->routeIs('login') ? 'bg-blue-600' : '' }}">Login</a>
+
+                <a href="{{ route('users.register') }}" class="block rounded-md px-3 py-2 text-sm font-medium hover:bg-gray-700 {{ request()->routeIs('users.register') ? 'bg-blue-600' : '' }}">Register</a>
+            @endguest
+
+        </div>
     </div>
 </nav>
